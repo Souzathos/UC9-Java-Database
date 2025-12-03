@@ -18,10 +18,16 @@ public class App {
         CriarTabela.criarTabelaUsuarios(conexao);
         
         // Adicionar usuarios á tabela
-        InserirUsuario.inserirUsuario(conexao, "athos", "athos@gmail");
+        // InserirUsuario.inserirUsuario(conexao, "athos", "athos@gmail.");
         
         // Listar Usuarios
-        ListarUsuarios.listarClientes(conexao);
+        ListarUsuarios.ListarUsuarios(conexao);
        
+        // Atualizar Usuarios
+        AtualizarUsuarios.atualizarUsuario(conexao, "athos@gmail.", "negro", "negro@mail.com");
+        
+        // Deletar Usuarios
+        // DeletarUsuario.deletarUsuario(conexao, 1);
+        
     }
 }

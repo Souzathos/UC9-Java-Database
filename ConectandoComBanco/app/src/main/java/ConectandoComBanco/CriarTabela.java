@@ -16,7 +16,7 @@ public class CriarTabela {
         String sql = "CREATE TABLE IF NOT EXISTS usuarios ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + "nome TEXT NOT NULL, "
-                    + "email TEXT NOT NULL)";
+                    + "email TEXT NOT NULL UNIQUE)";
         
         // statement é o comando/instrução/consulta que queremos fazer
         // é uma INTERFACE que contém métodos que nos permites executar comandos SQL/SQLite
