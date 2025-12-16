@@ -17,7 +17,7 @@ public class ConexaoSQLite {
       // Connection representa a conexão com nosso banco de dados
     public static Connection conectar() {
         Connection conexao = null;
-        String url =    "jdbc:sqlite:usuarios.db";
+        String url = "jdbc:sqlite:livros.db";
         
         try {
             conexao = DriverManager.getConnection(url);
