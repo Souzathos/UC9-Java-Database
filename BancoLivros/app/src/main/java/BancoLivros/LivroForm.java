@@ -6,6 +6,7 @@ package BancoLivros;
 
 import java.sql.Connection;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -43,6 +44,7 @@ public class LivroForm extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         bookTable = new javax.swing.JTable();
         newPriceField = new javax.swing.JTextField();
+        btnDeleteById = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -78,7 +80,7 @@ public class LivroForm extends javax.swing.JFrame {
 
         btnDelete.setBackground(new java.awt.Color(255, 0, 0));
         btnDelete.setForeground(new java.awt.Color(0, 0, 0));
-        btnDelete.setText("Deletar");
+        btnDelete.setText("Deletar pelo Titulo");
         btnDelete.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnDeleteActionPerformed(evt);
@@ -114,6 +116,11 @@ public class LivroForm extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        bookTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                bookTableMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(bookTable);
 
         newPriceField.setText("Novo preço");
@@ -126,19 +133,31 @@ public class LivroForm extends javax.swing.JFrame {
             }
         });
 
+        btnDeleteById.setBackground(new java.awt.Color(255, 0, 0));
+        btnDeleteById.setForeground(new java.awt.Color(0, 0, 0));
+        btnDeleteById.setText("Deletar por ID");
+        btnDeleteById.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteByIdActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(54, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(72, 72, 72)
-                        .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(6, 6, 6)
+                        .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(60, 60, 60)
+                        .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(66, 66, 66)
-                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnDeleteById, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(titleField, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(priceField, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(directorField, javax.swing.GroupLayout.Alignment.TRAILING)
@@ -161,7 +180,8 @@ public class LivroForm extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnUpdate)
                     .addComponent(btnAdd)
-                    .addComponent(btnDelete))
+                    .addComponent(btnDelete)
+                    .addComponent(btnDeleteById))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
@@ -202,15 +222,7 @@ public class LivroForm extends javax.swing.JFrame {
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
         LivroOperacoes.deletarLivro(conexao, titleField.getText());
-         carregarTabela();
-        int linha = bookTable.getSelectedRow();
-        if (linha >= 0) {
-            LivroOperacoes.deletarLivro(conexao, linha);
-            bookTable.remove(linha);
-            carregarTabela();
-        }
-
-       
+        carregarTabela();
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void titleFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_titleFieldFocusGained
@@ -268,6 +280,51 @@ public class LivroForm extends javax.swing.JFrame {
             newPriceField.setText("Novo preço");
         }
     }//GEN-LAST:event_newPriceFieldFocusLost
+
+    private void bookTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_bookTableMouseClicked
+        // TODO add your handling code here:
+     if (evt.getClickCount() == 2) { // duplo clique pra não excluir sem querer
+        btnDeleteActionPerformed(   null);
+    }
+    }//GEN-LAST:event_bookTableMouseClicked
+
+    private void btnDeleteByIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteByIdActionPerformed
+        // TODO add your handling code here:
+        int linhaView = bookTable.getSelectedRow();
+
+        if (linhaView <= 0) {
+            JOptionPane.showMessageDialog(this, "Selecione um livro na tabela.");
+            return;
+        }
+        int linhaModel = bookTable.convertRowIndexToModel(linhaView);
+        DefaultTableModel model = (DefaultTableModel) bookTable.getModel();
+
+        // ID na coluna 0
+        Object valorId = model.getValueAt(linhaModel, 0);
+
+        if (valorId == null) {
+            JOptionPane.showMessageDialog(this, "ID inválido na linha selecionada.");
+            return;
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(valorId.toString());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID inválido: " + valorId);
+            return;
+        }
+        try {
+            LivroOperacoes.deletarById(id);
+            carregarTabela();
+            JOptionPane.showMessageDialog(this, "Livro excluído com sucesso!");
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erro ao excluir: " + ex.getMessage());
+            ex.printStackTrace();
+        }
+
+    }//GEN-LAST:event_btnDeleteByIdActionPerformed
     
     
     private void carregarTabela() {
@@ -327,6 +384,7 @@ public class LivroForm extends javax.swing.JFrame {
     private javax.swing.JTable bookTable;
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnDeleteById;
     private javax.swing.JButton btnUpdate;
     private javax.swing.JTextField directorField;
     private javax.swing.JPanel jPanel1;

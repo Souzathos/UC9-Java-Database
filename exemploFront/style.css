@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --cor-fundo-escuro: #333;
+    --cor-letra-escuro: #fff;
+    --cor-fundo-claro: #fff;
+    --cor-letra-claro: #333;
+}
+body {
+    width: 100%;
+    min-width: 100vh;
+}
+
+
+.light {
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-letra-claro);
+}
+
+
+.dark {
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-letra-claro);
+}

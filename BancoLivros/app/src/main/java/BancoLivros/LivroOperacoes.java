@@ -7,6 +7,7 @@ package BancoLivros;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
@@ -68,7 +69,7 @@ public class LivroOperacoes {
    
    
     public static void deletarLivro(Connection conexao, String titulo) { 
-        String sql = "DELETE FROM livros WHERE titulo = ? OR id = ?";
+        String sql = "DELETE FROM livros WHERE titulo = ?";
         
         
         try(PreparedStatement pstmt = conexao.prepareStatement(sql)) {
@@ -85,23 +86,19 @@ public class LivroOperacoes {
         }
     }
     
-    public static void deletarLivro(Connection conexao, int id) { 
-        String sql = "DELETE FROM livros WHERE id = ?";
-        
-        
-        try(PreparedStatement pstmt = conexao.prepareStatement(sql)) {
-            pstmt.setInt(1, id);
-            int linhasAtualizadas = pstmt.executeUpdate();
-            
-            if(linhasAtualizadas == 0) {
-                System.out.println("Erro ao encontrar livro");
-            } else {
-                System.out.println("Livro deletado com sucesso");
-            }
-        } catch(Exception e) {
-            System.out.println("Erro ao deletar livro: " + e.getMessage());
-        }
+    public static void deletarById(int id) {
+    String sql = "DELETE FROM livros WHERE id = ?";
+
+    try (Connection con = ConexaoSQLite.conectar();
+         PreparedStatement pst = con.prepareStatement(sql)) {
+
+        pst.setInt(1, id);
+        pst.executeUpdate();
+
+    } catch (SQLException e) {
+        throw new RuntimeException("Erro ao excluir livro", e);
     }
+}
     
     public static void atualizarLivros(Connection conexao, String titulo, int novoPreco) {
        String sql = "UPDATE livros SET preco = ? WHERE titulo = ?";
