@@ -17,11 +17,14 @@ public class UsuarioController {
     static public boolean registrar(String usuario, String senha) {
         Usuario novoUsuario = new Usuario(usuario, senha);
         service.registrar(novoUsuario);
+        
         return true;
         
     }
 
-    public Usuario login(String usuario, String senha) {
-        return service.login(usuario, senha);
+    public static boolean login(String usuario, String senha) {
+        service.login(usuario, senha);
+        return true;
+        
     }
 }

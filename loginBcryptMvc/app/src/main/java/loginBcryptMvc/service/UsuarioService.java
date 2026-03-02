@@ -18,23 +18,24 @@ public class UsuarioService {
 
     public static boolean registrar(Usuario usuario) {
 
-        if (usuario.getEmail().isEmpty() || usuario.getSenha().isEmpty()) {
+        if (usuario.getEmail().isEmpty() || usuario.getSenha().isBlank()) {
             return false;
         }
         usuarioDAO.salvar(usuario);
         return true;
     }
 
-    public Usuario login(String nomeUsuario, String senhaDigitada) {
+    public static boolean login(String nomeUsuario, String senhaDigitada) {
 
         Usuario usuarioBanco = usuarioDAO.buscarPorUsuario(nomeUsuario);
 
         if (usuarioBanco != null) {
             if (BCrypt.checkpw(senhaDigitada, usuarioBanco.getSenha())) {
-                return usuarioBanco;
+                System.out.println("Usuario logado com sucesso");
+                return true;
             }
         }
-
-        return null;
+        System.out.println("Email ou senha incorretos");
+        return false;
     }
 }
