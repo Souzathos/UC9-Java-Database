@@ -10,25 +10,17 @@ import projetoGerenciadorTarefas.dao.UsuarioDAO;
 import projetoGerenciadorTarefas.model.Prioridade;
 import projetoGerenciadorTarefas.model.Tarefa;
 import projetoGerenciadorTarefas.model.Usuario;
+import projetoGerenciadorTarefas.service.TarefaService;
 
 public class App {
 
     public static void main(String[] args) {
         //UsuarioController.registrar("athao@gmail1A", "1234", "decks macaco preto");
-        //TarefaController.registrarTarefa("teste", "testeee", Prioridade.Verde, 1);
-        
-        Usuario usuarioLogado = UsuarioDAO.buscarPorUsuario("athos@gmail");
+     
+        // TarefaController.registrarTarefa("teste", "testeee", Prioridade.Verde, 1);
+        Usuario usuarioLogado = UsuarioDAO.buscarPorUsuario("athao@gmail");
 
-        Tarefa tarefa = new Tarefa(
-            0,
-            "Estudar Java",
-            "Revisar ENUM e FK",
-            Prioridade.Verde,
-            usuarioLogado.getId() // ← AQUI
-        );
-
-        TarefaDAO.criarTarefa(tarefa);
-
+        System.out.println(usuarioLogado.getId());
     }
     
 }

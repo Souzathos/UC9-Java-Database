@@ -28,6 +28,7 @@ public class Tarefa {
         this.nome = nome;
         this.descricao = descricao;
         this.prioridade = prioridade;
+        this.idUsuario = idUsuario;
     }
 
     public int getIdUsuario() {

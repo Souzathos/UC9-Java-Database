@@ -38,7 +38,7 @@ public class UsuarioDAO {
             return false;
         }
     }
-    
+ 
     public static Usuario buscarPorUsuario(String nomeUsuario) {
 
         String sql = "SELECT * FROM usuario WHERE email = ?";

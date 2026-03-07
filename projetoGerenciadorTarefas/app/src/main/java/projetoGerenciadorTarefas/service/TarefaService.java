@@ -4,6 +4,7 @@
  */
 package projetoGerenciadorTarefas.service;
 
+import java.util.List;
 import projetoGerenciadorTarefas.dao.TarefaDAO;
 import projetoGerenciadorTarefas.model.Prioridade;
 import projetoGerenciadorTarefas.model.Tarefa;
@@ -26,20 +27,16 @@ public class TarefaService {
         return true;
     }
     
-    public static boolean listarTarefa(Tarefa userId) {
-        Tarefa tarefa = TarefaDAO.listarTarefaPorUser(userId);
-        if(tarefa != null){
-            return true;
-        }
-        return false;
+    public static List<Tarefa> listarTarefa(int userId) {
+        return TarefaDAO.listarTarefasPorUsuario(userId);
     }
     
-    public static boolean deletarTarefa(Tarefa tarefa) {
-        if(tarefa.getId() <= 0) {
+    public static boolean deletarTarefa(int id) {
+        if(id <= 0) {
             return false;
         }
         
-        TarefaDAO.deletarTarefa(tarefa);
+        TarefaDAO.deletarTarefa(id);
         return true;
     }
     

@@ -8,6 +8,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import projetoGerenciadorTarefas.database.Conexao;
 import projetoGerenciadorTarefas.model.Tarefa;
 import projetoGerenciadorTarefas.model.Prioridade;
@@ -39,39 +41,41 @@ public class TarefaDAO {
         return null;
     }
     
-    public static Tarefa listarTarefaPorUser(Tarefa tarefa) {
+    public static List<Tarefa> listarTarefasPorUsuario(int usuarioId) {
         String sql = "SELECT * FROM tarefas WHERE usuario_id = ?";
-        
-        try(Connection conn = Conexao.conectar();
-        PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setInt(1, tarefa.getIdUsuario());
-            ResultSet rs =  stmt.executeQuery();
-            
-            if(rs.next()) {
-                 return new Tarefa (
+        List<Tarefa> tarefas = new ArrayList<>();
+
+        try (Connection conn = Conexao.conectar();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, usuarioId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                tarefas.add(new Tarefa(
                     rs.getInt("id"),
                     rs.getString("nome"),
                     rs.getString("descricao"),
-                    Prioridade.valueOf(rs.getString("prioridade")), // Conversão direta aqui
+                    Prioridade.valueOf(rs.getString("prioridade")),
                     rs.getInt("usuario_id")
-                ); 
-            };
-           
-            
-        } catch(SQLException e) {
-        e.printStackTrace();       
-     }
-        return null;
+                ));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return tarefas;
     }
     
     
-    public static boolean deletarTarefa(Tarefa tarefa) {
+    public static boolean deletarTarefa(int id) {
         String sql = "DELETE FROM tarefas WHERE id = ?";
         
         try(Connection conn = Conexao.conectar();
             PreparedStatement stmt = conn.prepareStatement(sql)) {
             
-            stmt.setInt(1, tarefa.getId());  
+            stmt.setInt(1, id);  
             stmt.executeUpdate();
             return true;
             
@@ -91,7 +95,7 @@ public class TarefaDAO {
             
             stmt.setString(1, nome);
             stmt.setString(2, descricao);
-            stmt.setObject(3, prioridade);
+            stmt.setString(3, prioridade.getDescricao());
             stmt.setInt(4, id);
             stmt.executeUpdate();
             

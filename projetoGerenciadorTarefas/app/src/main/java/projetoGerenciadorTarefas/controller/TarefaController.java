@@ -4,6 +4,7 @@
  */
 package projetoGerenciadorTarefas.controller;
 
+import java.util.List;
 import projetoGerenciadorTarefas.model.Prioridade;
 import projetoGerenciadorTarefas.model.Tarefa;
 import projetoGerenciadorTarefas.service.TarefaService;
@@ -13,24 +14,39 @@ import projetoGerenciadorTarefas.service.TarefaService;
  * @author ATHOSFELIPENASCIMENT
  */
 public class TarefaController {
-    public static boolean registrarTarefa(String nome, String descricao, Prioridade prioridade, int userId) {
-         Tarefa tarefa = new Tarefa(nome, descricao, prioridade, userId);
-         TarefaService.registrarTarefa(tarefa);
-         return true;
+     public static Resultado registrarTarefa(String nome, String descricao, Prioridade prioridade, int userId) {
+        Tarefa tarefa = new Tarefa(nome, descricao, prioridade, userId);
+        boolean sucesso = TarefaService.registrarTarefa(tarefa);
+        
+        if (sucesso) {
+            return new Resultado(true, "Tarefa registrada com sucesso!");
+        } else {
+            return new Resultado(false, "Erro ao registrar tarefa.");
+        }
+    }
+
+    public static Resultado deletarTarefa(int id) {
+        boolean sucesso = TarefaService.deletarTarefa(id);
+        
+        if (sucesso) {
+            return new Resultado(true, "Tarefa removida!");
+        } else {
+            return new Resultado(false, "Não foi possível deletar a tarefa.");
+        }
+    }
+
+    public static Resultado atualizarTarefa(int id, String nome, String descricao, Prioridade prioridade) {
+        boolean sucesso = TarefaService.atualizarTarefa(id, nome, descricao, prioridade);
+        
+        if (sucesso) {
+            return new Resultado(true, "Tarefa atualizada com sucesso!");
+        } else {
+            return new Resultado(false, "Erro ao atualizar tarefa.");
+        }
     }
     
-    public static boolean listarTarefa(Tarefa userId) {
-        TarefaService.listarTarefa(userId);
-        return true;
-    }
-    
-    public static boolean deletarTarefa(Tarefa tarefaId) {
-        TarefaService.deletarTarefa(tarefaId);
-        return true;
-    }
-    
-    public static boolean atualizarTarefa(int id, String nome, String descricao, Prioridade prioridade) {
-        TarefaService.atualizarTarefa(id, nome, descricao, prioridade);
-        return true;
+    // O listar é diferente: ele geralmente retorna a lista de dados ou null
+    public static List<Tarefa> listarTarefa(int userId) {
+        return TarefaService.listarTarefa(userId);
     }
 }

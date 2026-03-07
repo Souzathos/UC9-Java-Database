@@ -13,17 +13,23 @@ import projetoGerenciadorTarefas.service.UsuarioService;
  */
 public class UsuarioController {
        
-    public static boolean registrar (String email, String senha, String nome){
-      
-         Usuario novoUsuario = new Usuario(email, senha, nome);
-        return UsuarioService.registrar(novoUsuario); 
-    
-    
-    };
-    
-    public static boolean login(String email, String senha) {
+     public static Resultado login(String email, String senha) {
+        // Chama o service e armazena o booleano real
+        boolean sucesso = UsuarioService.login(email, senha);
         
-        UsuarioService.login(email, senha);
-        return true;
-    };
+        if (sucesso) {
+            return new Resultado(true, "Login realizado com sucesso!");
+        } else {
+            return new Resultado(false, "E-mail ou senha incorretos.");
+        }
+    }
+
+    public static Resultado registrar(String email, String senha, String nome) {
+        boolean salvo = UsuarioService.registrar(new Usuario(email, senha, nome));
+        if (salvo) {
+            return new Resultado(true, "Usuário cadastrado com sucesso!");
+        } else {
+            return new Resultado(false, "Erro ao cadastrar. Verifique os campos.");
+        }
+    }
 }
